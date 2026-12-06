@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felicidades, Alicia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, luminoso, de fe; pocas palabras y mucho aire.
+   IDEA: una tarjeta de bendición abierta sobre un prado al amanecer, con el rebaño del Buen Pastor.
+   PICTURE: prado con colinas, ovejitas que pastan y saltan al tocarlas, luz que baja del cielo.
+   COLOUR and TYPE: cielo melocotón y lavanda, verde pradera, oro suave; Dancing Script para el nombre, Cormorant para la carta, Nunito para lo demás.
+   LAYOUT: escena a pantalla completa con el nombre; debajo, la carta en un sobre que se abre; al final, versículo y firma. */
+:root{color-scheme:light dark;
+--sky1:light-dark(#ffe7d1,#1d1838);--sky2:light-dark(#f7d6e8,#2b2350);--sky3:light-dark(#dcd7fb,#3a2f5f);
+--hill1:light-dark(#a9d98b,#2f5a3a);--hill2:light-dark(#7cc36c,#24492f);--hill3:light-dark(#5aa957,#1b3a25);
+--gold:light-dark(#d9a441,#f0c66b);--ink:light-dark(#3b2f45,#f4ecff);--soft:light-dark(#6c5e78,#cfc3e0);
+--paper:light-dark(#fffaf2,#fdf6ea);--paperInk:#43344d;--bg:light-dark(#fbf3ea,#15122a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(100svh,820px);display:grid;place-items:start center;overflow:hidden;
+background:linear-gradient(180deg,var(--sky3) 0%,var(--sky2) 38%,var(--sky1) 70%)}
+.rays{position:absolute;left:50%;top:-30%;width:160vmax;height:160vmax;transform:translateX(-50%);
+background:repeating-conic-gradient(from 0deg at 50% 50%,color-mix(in srgb,var(--gold) 22%,transparent) 0 4deg,transparent 4deg 14deg);
+mask:radial-gradient(circle at 50% 50%,#000 0,transparent 45%);-webkit-mask:radial-gradient(circle at 50% 50%,#000 0,transparent 45%);animation:spin 90s linear infinite;opacity:.7}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.head{position:relative;z-index:3;text-align:center;padding:clamp(40px,8vh,90px) 20px 0}
+.head small{display:block;font-weight:700;color:var(--soft);font-size:15px;letter-spacing:.02em}
+.head h1{margin:.1em 0 0;font:700 clamp(54px,12vw,120px)/1 'Dancing Script',cursive;color:var(--ink);text-wrap:balance}
+.head p{margin:.6em auto 0;max-width:30ch;font:italic 500 clamp(20px,3vw,26px)/1.3 'Cormorant Garamond',serif;color:var(--soft)}
+.cross{display:block;margin:0 auto 10px;width:34px;height:46px;filter:drop-shadow(0 0 14px var(--gold))}
+.scene{position:absolute;inset:auto 0 0 0;height:55%;z-index:2}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sheep{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+.sheep .body{animation:bob 2.6s ease-in-out infinite}
+.sheep.hop{animation:hop .6s ease-out}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes hop{40%{transform:translateY(-34px) rotate(-6deg)}70%{transform:translateY(0)}85%{transform:translateY(-6px)}}
+.baa{position:absolute;z-index:4;font:700 18px Nunito;color:#fff;background:#5a4a6a;padding:4px 12px;border-radius:14px;pointer-events:none;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.hint{position:absolute;z-index:4;bottom:14px;left:50%;transform:translateX(-50%);font-size:14px;color:#fff;text-shadow:0 1px 3px #0006;white-space:nowrap}
+.music{position:fixed;z-index:10;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border:0;border-radius:30px;
+background:var(--paper);color:var(--paperInk);box-shadow:0 6px 24px #0003;font-weight:700}
+.music i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal}
+.music.on i{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 30%,transparent)}}
+</style>
+<header class="hero">
+  <div class="rays"></div>
+  <div class="head">
+    <svg class="cross" viewBox="0 0 34 46" aria-hidden="true"><path d="M14 0h6v14h14v6H20v26h-6V20H0v-6h14z" fill="var(--gold)"/></svg>
+    <small>Con cariño, de parte de David</small>
+    <h1>¡Felicidades, Alicia!</h1>
+    <p>Que el Buen Pastor guíe cada paso de tu camino</p>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-label="Prado con ovejitas">
+      <defs>
+        <symbol id="oveja" viewBox="0 0 120 100">
+          <ellipse cx="60" cy="94" rx="44" ry="6" fill="#0002"/>
+          <rect x="34" y="66" width="8" height="26" rx="4" fill="#4a3b4f"/><rect x="76" y="66" width="8" height="26" rx="4" fill="#4a3b4f"/>
+          <g fill="#fff" stroke="#e8e2ee" stroke-width="2">
+            <circle cx="40" cy="52" r="18"/><circle cx="60" cy="44" r="20"/><circle cx="80" cy="52" r="18"/>
+            <circle cx="50" cy="64" r="17"/><circle cx="72" cy="64" r="17"/><circle cx="30" cy="62" r="13"/><circle cx="90" cy="62" r="13"/>
+          </g>
+          <ellipse cx="100" cy="52" rx="14" ry="17" fill="#4a3b4f"/>
+          <ellipse cx="88" cy="42" rx="9" ry="5" fill="#4a3b4f" transform="rotate(-25 88 42)"/>
+          <circle cx="101" cy="37" r="9" fill="#fff"/><circle cx="94" cy="39" r="7" fill="#fff"/>
+          <circle cx="104" cy="50" r="2.6" fill="#fff"/><circle cx="104.6" cy="50.4" r="1.3" fill="#222"/>
+          <ellipse cx="108" cy="58" rx="4" ry="2.4" fill="#f4a6b8" opacity=".9"/>
+        </symbol>
+        <radialGradient id="glow" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M0 170 Q300 80 620 150 T1200 120 V460 H0Z" fill="var(--hill1)"/>
+      <path d="M0 250 Q260 170 560 230 T1200 200 V460 H0Z" fill="var(--hill2)"/>
+      <path d="M0 330 Q380 260 760 320 T1200 300 V460 H0Z" fill="var(--hill3)"/>
+      <rect width="1200" height="460" fill="url(#glow)"/>
+      <g id="flores"></g>
+      <g id="rebano"></g>
+    </svg>
+  </div>
+  <div class="hint">Toca una ovejita</div>
+</header>
+<button class="music" id="music" aria-pressed="false"><i>♪</i><span>Escuchar «Sublime gracia»</span></button>
+
+<style>
+.letterBand{padding:clamp(40px,7vw,90px) max(5vw,16px);display:grid;justify-items:center;gap:22px;
+background:linear-gradient(180deg,var(--hill3) 0,var(--bg) 120px)}
+.letterBand h2{margin:0;font:700 clamp(32px,5vw,46px)/1.05 'Cormorant Garamond',serif;text-align:center;text-wrap:balance}
+.env{position:relative;width:min(560px,100%);aspect-ratio:1.55;border:0;padding:0;background:none;perspective:900px}
+.env .back,.env .front{position:absolute;inset:0;border-radius:12px}
+.env .back{background:#e9c9a5;box-shadow:0 18px 40px #0003}
+.env .front{background:linear-gradient(160deg,#f6dcbc,#eccaa3);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{position:absolute;inset:0 0 auto 0;height:60%;background:#e2b98d;clip-path:polygon(0 0,100% 0,50% 92%);transform-origin:top;transition:transform .7s ease;z-index:3}
+.env .seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#b8324a;display:grid;place-items:center;color:#fff;font:700 26px 'Dancing Script';box-shadow:0 3px 8px #0004;transition:opacity .4s}
+.env .peek{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:var(--paper);border-radius:6px;z-index:1;transition:transform .7s ease .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .peek{transform:translateY(-40%)}
+.envHint{color:var(--soft);font-size:15px;margin:0}
+.card{display:none;width:min(680px,100%);background:var(--paper);color:var(--paperInk);border-radius:16px;padding:clamp(28px,6vw,60px);
+box-shadow:0 20px 50px #0002;position:relative;background-image:radial-gradient(circle at 100% 0,#f7e3c3 0,transparent 40%)}
+.card.show{display:block;animation:rise .9s ease}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.card .to{font:700 30px 'Dancing Script';margin:0 0 .6em}
+.card .poem{font:500 clamp(20px,2.6vw,23px)/1.55 'Cormorant Garamond',serif;margin:0}
+.card .poem p{margin:0 0 1.1em}
+.card .prose{font-size:17px;margin:1.4em 0 0}
+.card .sign{font:700 32px 'Dancing Script';text-align:right;margin:1em 0 0}
+.card .lamb{position:absolute;right:18px;top:16px;width:64px;opacity:.85}
+</style>
+<section class="letterBand">
+  <h2>Una carta para ti</h2>
+  <button class="env" id="env" aria-label="Abrir la carta">
+    <span class="back"></span><span class="peek"></span><span class="front"></span><span class="flap"></span><span class="seal">A</span>
+  </button>
+  <p class="envHint" id="envHint">Toca el sobre para abrirlo</p>
+  <article class="card" id="card">
+    <svg class="lamb" viewBox="0 0 120 100" aria-hidden="true"><use href="#oveja"/></svg>
+    <p class="to">Querida Alicia:</p>
+    <div class="poem">
+      <p>Como oveja que el Pastor conoce,<br>por tu nombre Él te llama con amor;<br>te conduce a praderas de reposo<br>y en tu sed te da agua del Señor.</p>
+      <p>Hoy celebro la luz que tú regalas,<br>tu sonrisa, tu fe y tu bondad;<br>eres casa de puertas siempre abiertas,<br>eres pan de cariño y de verdad.</p>
+      <p>Que en tus días no falte su consuelo,<br>que su gracia te cubra al despertar,<br>que tu risa se vuelva una alabanza<br>y tu vida no deje de cantar.</p>
+      <p>Y si un día el camino se hace largo,<br>no estás sola: Él va siempre por delante;<br>en sus hombros te lleva cuando cansas,<br>con su amor fiel, eterno y constante.</p>
+    </div>
+    <p class="prose">Gracias por ser parte de nuestra familia y por todo el cariño que das. Pido a Dios que este nuevo tiempo venga lleno de bendiciones, salud, paz y mucha alegría para ti. ¡Felicidades, cuñada!</p>
+    <p class="sign">Con cariño, David</p>
+  </article>
+</section>
+
+<style>
+.verse{padding:clamp(40px,7vw,90px) max(5vw,16px) 120px;text-align:center;background:linear-gradient(180deg,var(--bg),var(--sky2))}
+.verse blockquote{margin:0 auto;max-width:34ch;font:italic 500 clamp(24px,3.6vw,34px)/1.35 'Cormorant Garamond',serif;text-wrap:balance}
+.verse cite{display:block;margin-top:14px;font:700 15px Nunito;font-style:normal;color:var(--soft)}
+.verse .row{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.verse .row svg{width:70px}
+</style>
+<section class="verse">
+  <blockquote>«Jehová te bendiga, y te guarde; haga resplandecer Jehová su rostro sobre ti, y tenga de ti misericordia; Jehová alce a ti su rostro, y ponga en ti paz.»</blockquote>
+  <cite>Números 6:24-26 · Reina-Valera 1909</cite>
+  <div class="row" aria-hidden="true">
+    <svg viewBox="0 0 120 100"><use href="#oveja"/></svg>
+    <svg viewBox="0 0 120 100" style="transform:scaleX(-1)"><use href="#oveja"/></svg>
+  </div>
+</section>
+
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const reb=document.getElementById('rebano'),flo=document.getElementById('flores'),scene=document.getElementById('scene');
+// flores
+const fl=[[90,300],[200,360],[330,280],[470,390],[610,330],[760,370],[880,290],[1010,350],[1130,310],[150,420],[540,430],[960,430],[700,250],[260,240],[1080,240]];
+flo.innerHTML=fl.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="5" fill="${['#fff','#ffd6e5','#fff3b0'][i%3]}"/><circle r="2" fill="#e9b949"/></g>`).join('');
+// ovejas
+const sh=[[150,170,90,1],[420,215,110,-1],[700,175,95,1],[960,230,120,-1],[260,300,140,1],[820,315,150,-1],[560,330,130,1]];
+sh.forEach(([x,y,w,d],i)=>{
+  const g=document.createElementNS(ns,'g');g.setAttribute('class','sheep');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Ovejita');
+  g.innerHTML=`<g class="body" style="animation-delay:${i*.37}s"><use href="#oveja" x="${x-w/2}" y="${y}" width="${w}" height="${w*.83}" transform="${d<0?`translate(${2*x} 0) scale(-1 1)`:''}"/></g>`;
+  const act=()=>{g.classList.remove('hop');void g.getBoundingClientRect();g.classList.add('hop');baa(g)};
+  g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+  reb.appendChild(g);
+});
+const msgs=['¡Beee!','¡Bendiciones!','¡Felicidades!','¡Dios te ama!','¡Beee beee!'];let mi=0;
+function baa(g){
+  const r=g.getBoundingClientRect(),s=scene.getBoundingClientRect(),b=document.createElement('div');
+  b.className='baa';b.textContent=msgs[mi++%msgs.length];
+  b.style.left=(r.left-s.left+r.width/2-40)+'px';b.style.top=(r.top-s.top-10+scene.offsetTop)+'px';
+  scene.parentElement.appendChild(b);setTimeout(()=>b.remove(),1300);bleat();
+}
+// sobre
+const env=document.getElementById('env'),card=document.getElementById('card'),hint=document.getElementById('envHint');
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');hint.textContent='';
+  setTimeout(()=>{card.classList.add('show');card.scrollIntoView({behavior:'smooth',block:'start'});startMusic()},1100)});
+
+// música: «Sublime gracia» (Amazing Grace, dominio público) con Web Audio
+let ctx=null,playing=false,timer=null,master=null;
+const N={D4:293.66,E4:329.63,G4:392,A4:440,B4:493.88,D5:587.33,C4:261.63,G3:196,D3:146.83,C3:130.81,B2:123.47};
+const mel=[['D4',1],['G4',2],['B4',.5],['G4',.5],['B4',2],['A4',1],['G4',2],['E4',1],['D4',2],['D4',1],['G4',2],['B4',.5],['G4',.5],['B4',2],['A4',1],['D5',5],
+['B4',1],['D5',1.5],['B4',.5],['D5',.5],['B4',.5],['G4',2],['D4',1],['E4',1.5],['G4',.5],['G4',.5],['E4',.5],['D4',2],['D4',1],['G4',2],['B4',.5],['G4',.5],['B4',2],['A4',1],['G4',5],[null,1]];
+const chords=[[0,['G3','B4','D4']],[4,['C3','C4','E4']],[7,['G3','B4','D4']],[13,['D3','A4','D4']],[19,['G3','B4','D4']],[25,['C3','C4','E4']],[28,['G3','B4','D4']],[31,['D3','A4','D4']],[34,['G3','B4','D4']]];
+const beat=0.62;
+function tone(f,t,dur,type,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.05)}
+function loop(){
+  if(!playing)return;const t0=ctx.currentTime+.1;let t=t0,total=0;
+  mel.forEach(([n,d])=>{if(n){tone(N[n],t,d*beat*1.1,'triangle',.22);tone(N[n]*2,t,d*beat*.8,'sine',.04)}t+=d*beat;total+=d});
+  chords.forEach(([b,ns],i)=>{const end=(chords[i+1]?chords[i+1][0]:total)-b;ns.forEach(n=>tone(N[n]/(n.endsWith('3')?1:2),t0+b*beat,end*beat,'sine',.07))});
+  timer=setTimeout(loop,total*beat*1000);
+}
+function startMusic(){if(playing)return;try{
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  if(!master){master=ctx.createGain();master.gain.value=.8;const dl=ctx.createDelay();dl.delayTime.value=.28;const fb=ctx.createGain();fb.gain.value=.3;
+    master.connect(ctx.destination);master.connect(dl);dl.connect(fb).connect(dl);dl.connect(ctx.destination)}
+  playing=true;setBtn();loop()}catch(e){}}
+function stopMusic(){playing=false;clearTimeout(timer);try{ctx.suspend()}catch(e){}setBtn()}
+const btn=document.getElementById('music');
+function setBtn(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing);btn.querySelector('span').textContent=playing?'Pausar música':'Escuchar «Sublime gracia»';btn.querySelector('i').textContent=playing?'❚❚':'♪'}
+btn.addEventListener('click',()=>{if(playing)stopMusic();else{try{ctx&&ctx.resume()}catch(e){}startMusic()}});
+function bleat(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(440,t+.5);l.frequency.value=28;lg.gain.value=30;l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.05);g.gain.linearRampToValueAtTime(0,t+.55);o.connect(g).connect(ctx.destination);o.start(t);l.start(t);o.stop(t+.6);l.stop(t+.6)}catch(e){}}
+}
+</script>
+</body>
+</html>
